@@ -1,0 +1,58 @@
+{
+  "lastSync": "2026-06-02T17:39:16.854Z",
+  "version": "4.1",
+  "knownSkillIds": [
+    "modern-chill",
+    "gevity-theme",
+    "design-prompt-master",
+    "design-elevate",
+    "ui-ux-pro-max",
+    "layout-explorer",
+    "audit-code-app-quality",
+    "audit-component-or-screen",
+    "audit-quick-gut-check",
+    "audit-content-data-structure",
+    "dashboard-intelligence",
+    "search-console-dashboard",
+    "add-to-prompt-vault",
+    "prompt-master",
+    "url",
+    "design-to-artifact"
+  ],
+  "knownIntegrationNames": [
+    "Figma",
+    "Notion",
+    "Slack",
+    "Gmail",
+    "Google Calendar",
+    "Google Drive",
+    "Apify",
+    "Canva",
+    "Gamma",
+    "Netlify",
+    "Miro",
+    "Day AI",
+    "Filesystem",
+    "html.to.design"
+  ],
+  "newSkills": [],
+  "newIntegrations": [],
+  "syncLog": [
+    {
+      "date": "2026-06-02T17:39:16.854Z",
+      "mode": "full",
+      "scanned": true,
+      "newSkills": [],
+      "newIntegrations": [],
+      "note": "Fixed false-positive MCP parse ('No' from empty list output)"
+    },
+    {
+      "date": "2026-05-20T13:00:00Z",
+      "mode": "init",
+      "scanned": false,
+      "newSkills": [],
+      "newIntegrations": [],
+      "note": "Initial library-data.json created"
+    }
+  ]
+}

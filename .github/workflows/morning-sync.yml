@@ -1,0 +1,59 @@
+name: Morning Library Sync
+
+on:
+  schedule:
+    # 8:00am ET (UTC-5 in winter, UTC-4 in summer)
+    # Using 1pm UTC to ensure it runs by 8am in all US timezones
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      force_scan:
+        description: 'Force full scan output in logs'
+        required: false
+        default: 'false'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run morning sync (CI mode)
+        run: node scripts/morning-sync.js --ci
+
+      - name: Commit updated library-data.json
+        run: |
+          git config --global user.name "Hannah Hub Sync"
+          git config --global user.email "sync@hannah-hub.app"
+          if git diff --quiet library-data.json; then
+            echo "library-data.json unchanged"
+          else
+            git add library-data.json
+            git commit -m "sync: morning library check $(date -u +'%Y-%m-%d')"
+            git push origin HEAD
+            echo "Pushed updated library-data.json — Vercel will redeploy"
+          fi
+
+      - name: Summary
+        run: |
+          echo "## Morning Sync Complete" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Mode:** CI (timestamp update)" >> $GITHUB_STEP_SUMMARY
+          echo "- **Time:** $(date -u +'%Y-%m-%d %H:%M UTC')" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Full scan instructions" >> $GITHUB_STEP_SUMMARY
+          echo "To detect new skills and integrations, open Claude Code and the session-start hook will run automatically, or run:" >> $GITHUB_STEP_SUMMARY
+          echo "\`\`\`bash" >> $GITHUB_STEP_SUMMARY
+          echo "node scripts/morning-sync.js" >> $GITHUB_STEP_SUMMARY
+          echo "\`\`\`" >> $GITHUB_STEP_SUMMARY

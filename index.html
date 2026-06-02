@@ -358,7 +358,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);heigh
     <button class="si ai-si" onclick="nav('ai-suggestions',this)"><span class="ic">✦</span> AI Suggestions<span class="ct">3</span></button>
     <button class="si insp-si" onclick="nav('inspiration',this)"><span class="ic">◈</span> Inspiration</button>
   </div>
-  <div class="sb-foot"><button class="th-btn" onclick="toggleTheme()">Toggle Theme</button></div>
+  <div class="sb-foot">
+    <button class="th-btn" onclick="toggleTheme()">Toggle Theme</button>
+    <div id="sync-badge" style="display:none;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-align:center;padding:4px 8px;border-radius:3px;background:rgba(201,169,97,0.12);color:var(--ac);border:1px solid rgba(201,169,97,0.25);cursor:pointer" onclick="nav('ai-suggestions',null)"></div>
+    <div id="sync-ts" style="margin-top:5px;font-size:9px;color:var(--tm);text-align:center;letter-spacing:0.06em"></div>
+  </div>
 </div>
 
 <!-- MAIN -->
@@ -367,7 +371,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);heigh
     <div class="tnav-bc" id="tnav-bc"><span>Hannah Hub</span></div>
     <div class="tnav-sep"></div>
     <div class="tnav-lib" id="tnav-lib">
-      <button class="tnav-tab" id="lt-skills" onclick="navLib('skills',this)">Skills <span class="lt-ct" id="skills-ct">17</span></button>
+      <button class="tnav-tab" id="lt-skills" onclick="navLib('skills',this)">Skills <span class="lt-ct" id="skills-ct">16</span></button>
       <button class="tnav-tab" id="lt-apps" onclick="navLib('apps',this)">Apps <span class="lt-ct" id="apps-ct">6</span></button>
       <button class="tnav-tab" id="lt-artifacts" onclick="navLib('artifacts',this)">Artifacts</button>
       <button class="tnav-tab" id="lt-styles" onclick="navLib('styles',this)">Styles</button>
@@ -383,7 +387,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);heigh
       <div class="pg-title">Everything you've built.<br><em style="font-style:italic;color:var(--tm)">In one place.</em></div>
       <div class="pg-sub">Your complete Claude library — skills, apps, artifacts, styles, and workflows.</div>
       <div class="stat-row">
-        <div class="stat" onclick="navLib('skills',null)"><div class="stat-n">17</div><div class="stat-l">Skills</div></div>
+        <div class="stat" onclick="navLib('skills',null)"><div class="stat-n" id="ov-skills-n">16</div><div class="stat-l">Skills</div></div>
         <div class="stat" onclick="navLib('apps',null)"><div class="stat-n" id="ov-apps-n">6</div><div class="stat-l">Apps</div></div>
         <div class="stat" onclick="navLib('artifacts',null)"><div class="stat-n">4</div><div class="stat-l">Artifacts</div></div>
         <div class="stat" onclick="navLib('styles',null)"><div class="stat-n">4</div><div class="stat-l">Styles</div></div>
@@ -899,7 +903,7 @@ function showStorageStatus(msg) {
 }
 
 // ── SKILLS DATA ──
-const SKILLS=[
+let SKILLS=[
   {id:'modern-chill',name:'modern-chill',cat:'design',tl:'Your go-to dark editorial design system.',bdg:'b-core',bdgL:'Core',file:'/mnt/skills/user/modern-chill/SKILL.md',
    desc:'A complete design system from the Gevity Social Intelligence Dashboard. Dark-first, warm neutrals, Cormorant Garamond + DM Sans. Full CSS vars for light and dark mode. This hub is built in it.',
    inv:'Say "use modern chill" · "match the social dashboard vibe" · "build this in modern chill" — auto-triggers.',
@@ -1050,12 +1054,68 @@ let APPS = DEFAULT_APPS.map(a => ({...a, added: new Date(a.added)}));
 let ARTIFACTS = [...DEFAULT_ARTIFACTS];
 let INSPIRATIONS = [...DEFAULT_INSPIRATIONS];
 
+// ── LIBRARY DATA (morning sync) ──
+async function loadLibraryData() {
+  try {
+    const res = await fetch('./library-data.json?t=' + Date.now());
+    if (!res.ok) return;
+    const lib = await res.json();
+
+    // Merge new skills detected by morning sync
+    if (lib.newSkills && lib.newSkills.length) {
+      lib.newSkills.forEach(s => {
+        if (!SKILLS.find(x => x.id === s.id)) SKILLS.push(s);
+      });
+      renderSkills();
+      const cnt = SKILLS.length;
+      document.getElementById('skills-ct').textContent = cnt;
+      const ovN = document.getElementById('ov-skills-n');
+      if (ovN) ovN.textContent = cnt;
+    }
+
+    // Merge new integrations into the integrations page
+    if (lib.newIntegrations && lib.newIntegrations.length) {
+      const intGrid = document.querySelector('#pg-integrations .g3');
+      if (intGrid) {
+        lib.newIntegrations.forEach(i => {
+          if (intGrid.querySelector(`[data-int="${i.name}"]`)) return;
+          const el = document.createElement('div');
+          el.className = 'ic';
+          el.dataset.int = i.name;
+          el.innerHTML = `<div class="ic-top"><div class="ic-nm">${i.name}</div><span class="bdg b-prog">New</span></div><div class="ic-d">${i.desc}</div><div class="ic-meta"><span class="ic-t">${i.type||'MCP'}</span></div>`;
+          intGrid.appendChild(el);
+        });
+        const sub = document.querySelector('#pg-integrations .pg-sub');
+        if (sub) sub.textContent = `All ${14 + lib.newIntegrations.length} MCP connectors active in your Claude environment.`;
+      }
+    }
+
+    // Show sync timestamp and new-items badge
+    const total = (lib.newSkills||[]).length + (lib.newIntegrations||[]).length;
+    const badge = document.getElementById('sync-badge');
+    const ts = document.getElementById('sync-ts');
+    if (total > 0 && badge) {
+      badge.textContent = `✦ ${total} new`;
+      badge.style.display = 'block';
+    }
+    if (lib.lastSync && ts) {
+      const d = new Date(lib.lastSync);
+      const label = d.toLocaleDateString('en-US',{month:'short',day:'numeric'}) + ' ' + d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+      ts.textContent = 'Synced ' + label;
+    }
+
+  } catch(e) {
+    // No library-data.json or network error — silently skip
+  }
+}
+
 // ── STORAGE INIT ──
 async function initStorage() {
   const [savedApps, savedArtifacts, savedInspirations] = await Promise.all([
     storageLoad(STORAGE_KEYS.apps),
     storageLoad(STORAGE_KEYS.artifacts),
     storageLoad(STORAGE_KEYS.inspirations),
+    loadLibraryData(),
   ]);
   if (savedApps && savedApps.length) APPS = savedApps.map(a => ({...a, added: new Date(a.added)}));
   if (savedArtifacts && savedArtifacts.length) ARTIFACTS = savedArtifacts;
@@ -1069,12 +1129,6 @@ const STYLES_DATA = [
   {id:'gevity-brand',name:'Gevity Brand',desc:'Earth tones, premium wellness editorial. Olive, terracotta, sand. Invoke via gevity-theme skill.',invoke:'"use Gevity theme" or auto-triggers on Gevity builds',swatches:['#2A2118','#4A3A1E','#6B7F5A','#8B5A4F','#C9A961'],tags:['Earth Tones','Gevity brand','Member-facing']},
   {id:'timeflow',name:'TimeFlow / Daily OS',desc:'Cormorant + DM Sans, earth tones. Workstream colors: Ahold=amber, Gevity=olive, CSI=terracotta, Personal=slate.',invoke:'Auto for TimeFlow/Daily OS context',swatches:['#1A1612','#C9A961','#6B7F5A','#8B5A4F','#5A6B7F'],tags:['Workstream Colors','Planning','TimeFlow']},
   {id:'styles-gallery',name:'Saved Styles Gallery',desc:'Numbered styles via design-styles skill. Add by sharing a reference and saying "save this look."',invoke:'"use style 1" · "save this look"',swatches:['#1A1612','#3A3A3A','#5A5A7F','#7F5A5A','#7F7A5A'],tags:['design-styles skill','Numbered','Expandable']},
-];
-
-// ── INSPIRATION DATA (session) ──
-let INSPIRATIONS = [
-  {id:'insp-1',name:'Linear.app Dark Mode',notes:'Clean type hierarchy, minimal borders, everything breathes. How the density works at small sizes.',tags:['dark','minimal','type-forward'],url:'https://linear.app',img:''},
-  {id:'insp-2',name:'Arc Browser Sidebar',notes:'Label system + color coding for workstreams. How active/inactive states read.',tags:['sidebar','color-coding','states'],url:'',img:''},
 ];
 
 // ── CURRENT FILTERS ──
