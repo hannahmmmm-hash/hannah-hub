@@ -1,0 +1,48 @@
+name: Morning Library Sync
+
+on:
+  schedule:
+    # 7 AM Eastern Time (noon UTC, adjusts for EDT/EST automatically via GitHub's scheduling)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      force_push:
+        description: 'Force push even if no changes detected'
+        type: boolean
+        default: false
+
+jobs:
+  sync:
+    name: Scan & Sync Library
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run morning sync
+        run: node scripts/sync.js
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+
+      - name: Commit library updates (if any)
+        run: |
+          git config user.name "Hannah Hub Sync"
+          git config user.email "sync-bot@hannah-hub"
+          git add data/library.json
+          if git diff --staged --quiet; then
+            echo "No library changes to commit."
+          else
+            git commit -m "chore: morning library sync $(date -u +%Y-%m-%d)"
+            git push origin ${{ github.ref_name }}
+            echo "Committed and pushed library updates."
+          fi

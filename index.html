@@ -358,7 +358,12 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);heigh
     <button class="si ai-si" onclick="nav('ai-suggestions',this)"><span class="ic">✦</span> AI Suggestions<span class="ct">3</span></button>
     <button class="si insp-si" onclick="nav('inspiration',this)"><span class="ic">◈</span> Inspiration</button>
   </div>
-  <div class="sb-foot"><button class="th-btn" onclick="toggleTheme()">Toggle Theme</button></div>
+  <div class="sb-foot">
+    <div id="sync-badge" style="display:none;font-size:9px;color:var(--pos);margin-bottom:7px;line-height:1.4;cursor:default" title="Daily auto-sync via GitHub Actions">
+      <span id="sync-time-label">⟳ Synced</span>
+    </div>
+    <button class="th-btn" onclick="toggleTheme()">Toggle Theme</button>
+  </div>
 </div>
 
 <!-- MAIN -->
@@ -508,7 +513,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);heigh
       <div class="g2">
         <div class="ic"><div class="ic-top"><div class="ic-nm">Global Instructions</div><span class="bdg b-active">Always On</span></div><div class="ic-d">Applied to every session — tone (sharp, no filler), no em dashes, workstream context (Ahold, Gevity, CSI, Personal), formatting rules.</div><div class="ic-meta"><span class="ic-t">Cross-session</span><span class="ic-t">Always on</span></div></div>
         <div class="ic"><div class="ic-top"><div class="ic-nm">Projects (4)</div><span class="bdg b-active">Active</span></div><div class="ic-d">Ahold Delhaize, Gevity, CSI Safes, Personal. Each with context, skills, and files pre-loaded per workstream.</div><div class="ic-meta"><span class="ic-t">4 workstreams</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Custom Skills Library</div><span class="bdg b-active">Active</span></div><div class="ic-d">All user skills at /mnt/skills/user/ — 17 managed. Add new via skill-creator.</div><div class="ic-meta"><span class="ic-t">17 skills</span><span class="ic-t">/mnt/skills/user/</span></div></div>
+        <div class="ic"><div class="ic-top"><div class="ic-nm">Custom Skills Library</div><span class="bdg b-active">Active</span></div><div class="ic-d" id="skills-lib-desc">All user skills at /mnt/skills/user/ — managed. Add new via skill-creator.</div><div class="ic-meta"><span class="ic-t" id="skills-lib-ct">skills</span><span class="ic-t">/mnt/skills/user/</span></div></div>
         <div class="ic"><div class="ic-top"><div class="ic-nm">Morning Routine Anchor</div><span class="bdg b-prog">In Dev</span></div><div class="ic-d">Automated daily report — gratitude, reading, meditation. Not yet scheduled.</div><div class="ic-meta"><span class="ic-t">Personal</span><span class="ic-t">Scheduled</span></div></div>
       </div>
     </div>
@@ -631,23 +636,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);heigh
 
     <!-- INTEGRATIONS -->
     <div id="pg-integrations" class="pg">
-      <div class="kicker">⬡ Library</div><div class="pg-title">Integrations</div><div class="pg-sub">All 14 MCP connectors active in your Claude environment.</div>
-      <div class="g3">
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Figma</div><span class="bdg b-active">Connected</span></div><div class="ic-d">2 file keys. Design context, component gen.</div><div class="ic-meta"><span class="ic-t">MCP · Design</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Notion</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Prompt Vault, competitive intel, persistence.</div><div class="ic-meta"><span class="ic-t">MCP · Productivity</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Slack</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Drafting + sending. CSI outreach.</div><div class="ic-meta"><span class="ic-t">MCP · Comms</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Gmail</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Search, draft, thread reading.</div><div class="ic-meta"><span class="ic-t">MCP · Google</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Google Calendar</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Event access. Future: TimeFlow integration.</div><div class="ic-meta"><span class="ic-t">MCP · Google</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Google Drive</div><span class="bdg b-active">Connected</span></div><div class="ic-d">File access. Gevity Excel proforma uploads.</div><div class="ic-meta"><span class="ic-t">MCP · Google</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Apify</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Social scraping — Instagram + TikTok.</div><div class="ic-meta"><span class="ic-t">Data · Social</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Canva</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Designs, presentations, social content.</div><div class="ic-meta"><span class="ic-t">MCP · Design</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Gamma</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Presentations + docs.</div><div class="ic-meta"><span class="ic-t">MCP · Presentations</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Netlify</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Deploy and manage sites.</div><div class="ic-meta"><span class="ic-t">MCP · Deploy</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Miro</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Whiteboarding and strategy mapping.</div><div class="ic-meta"><span class="ic-t">MCP · Collab</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Day AI</div><span class="bdg b-active">Connected</span></div><div class="ic-d">CRM and contact intelligence.</div><div class="ic-meta"><span class="ic-t">MCP · CRM</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">Filesystem</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Read-only. /mnt/skills/ and /mnt/user-data/uploads/.</div><div class="ic-meta"><span class="ic-t">Local · Read-only</span></div></div>
-        <div class="ic"><div class="ic-top"><div class="ic-nm">html.to.design</div><span class="bdg b-active">Connected</span></div><div class="ic-d">Import HTML into Figma canvas.</div><div class="ic-meta"><span class="ic-t">MCP · Figma Bridge</span></div></div>
-      </div>
+      <div class="kicker">⬡ Library</div><div class="pg-title">Integrations</div>
+      <div class="pg-sub">All <span id="integ-ct">14</span> MCP connectors active in your Claude environment. <span id="integ-new-badge" style="display:none;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--pos);background:var(--pos-bg);border:1px solid var(--pos);border-radius:3px;padding:1px 7px;margin-left:4px"></span></div>
+      <div class="g3" id="integrations-grid"></div>
     </div>
 
     <!-- PROMPTS -->
@@ -852,6 +843,10 @@ const STORAGE_KEYS = {
   apps: 'hh-apps',
   artifacts: 'hh-artifacts',
   inspirations: 'hh-inspirations',
+  skills: 'hh-skills',
+  styles: 'hh-styles',
+  integrations: 'hh-integrations',
+  syncMeta: 'hh-sync-meta',
 };
 
 async function storageSave(key, data) {
@@ -899,7 +894,7 @@ function showStorageStatus(msg) {
 }
 
 // ── SKILLS DATA ──
-const SKILLS=[
+let SKILLS=[
   {id:'modern-chill',name:'modern-chill',cat:'design',tl:'Your go-to dark editorial design system.',bdg:'b-core',bdgL:'Core',file:'/mnt/skills/user/modern-chill/SKILL.md',
    desc:'A complete design system from the Gevity Social Intelligence Dashboard. Dark-first, warm neutrals, Cormorant Garamond + DM Sans. Full CSS vars for light and dark mode. This hub is built in it.',
    inv:'Say "use modern chill" · "match the social dashboard vibe" · "build this in modern chill" — auto-triggers.',
@@ -1052,30 +1047,55 @@ let INSPIRATIONS = [...DEFAULT_INSPIRATIONS];
 
 // ── STORAGE INIT ──
 async function initStorage() {
-  const [savedApps, savedArtifacts, savedInspirations] = await Promise.all([
+  const [savedApps, savedArtifacts, savedInspirations, savedSkills, savedStyles, savedIntegrations, savedSyncMeta] = await Promise.all([
     storageLoad(STORAGE_KEYS.apps),
     storageLoad(STORAGE_KEYS.artifacts),
     storageLoad(STORAGE_KEYS.inspirations),
+    storageLoad(STORAGE_KEYS.skills),
+    storageLoad(STORAGE_KEYS.styles),
+    storageLoad(STORAGE_KEYS.integrations),
+    storageLoad(STORAGE_KEYS.syncMeta),
   ]);
   if (savedApps && savedApps.length) APPS = savedApps.map(a => ({...a, added: new Date(a.added)}));
   if (savedArtifacts && savedArtifacts.length) ARTIFACTS = savedArtifacts;
   if (savedInspirations && savedInspirations.length) INSPIRATIONS = savedInspirations;
-  renderSkills(); renderApps(); renderArtifacts(); renderStyles(); renderInspiration();
+  if (savedSkills && savedSkills.length) SKILLS = savedSkills;
+  if (savedStyles && savedStyles.length) STYLES_DATA = savedStyles;
+  if (savedIntegrations && savedIntegrations.length) INTEGRATIONS_DATA = savedIntegrations;
+  if (savedSyncMeta) updateSyncBadge(savedSyncMeta);
+  renderSkills(); renderApps(); renderArtifacts(); renderStyles(); renderInspiration(); renderIntegrations();
+  const skLibDesc = document.getElementById('skills-lib-desc');
+  const skLibCt = document.getElementById('skills-lib-ct');
+  if(skLibDesc) skLibDesc.textContent = `All user skills at /mnt/skills/user/ — ${SKILLS.length} managed. Add new via skill-creator.`;
+  if(skLibCt) skLibCt.textContent = `${SKILLS.length} skills`;
   showStorageStatus('Loaded ✓');
 }
 
-const STYLES_DATA = [
+let STYLES_DATA = [
   {id:'modern-chill',name:'Modern Chill',desc:'Dark-first, editorial, warm-neutral. Cormorant + DM Sans. This hub is built in it.',invoke:'"use modern chill" or "match the social dashboard vibe"',swatches:['#1A1612','#231E18','#C9A961','#E9E9DC','#B7A88B'],tags:['Cormorant + DM Sans','Dark + Light','Brass accent']},
   {id:'gevity-brand',name:'Gevity Brand',desc:'Earth tones, premium wellness editorial. Olive, terracotta, sand. Invoke via gevity-theme skill.',invoke:'"use Gevity theme" or auto-triggers on Gevity builds',swatches:['#2A2118','#4A3A1E','#6B7F5A','#8B5A4F','#C9A961'],tags:['Earth Tones','Gevity brand','Member-facing']},
   {id:'timeflow',name:'TimeFlow / Daily OS',desc:'Cormorant + DM Sans, earth tones. Workstream colors: Ahold=amber, Gevity=olive, CSI=terracotta, Personal=slate.',invoke:'Auto for TimeFlow/Daily OS context',swatches:['#1A1612','#C9A961','#6B7F5A','#8B5A4F','#5A6B7F'],tags:['Workstream Colors','Planning','TimeFlow']},
   {id:'styles-gallery',name:'Saved Styles Gallery',desc:'Numbered styles via design-styles skill. Add by sharing a reference and saying "save this look."',invoke:'"use style 1" · "save this look"',swatches:['#1A1612','#3A3A3A','#5A5A7F','#7F5A5A','#7F7A5A'],tags:['design-styles skill','Numbered','Expandable']},
 ];
 
-// ── INSPIRATION DATA (session) ──
-let INSPIRATIONS = [
-  {id:'insp-1',name:'Linear.app Dark Mode',notes:'Clean type hierarchy, minimal borders, everything breathes. How the density works at small sizes.',tags:['dark','minimal','type-forward'],url:'https://linear.app',img:''},
-  {id:'insp-2',name:'Arc Browser Sidebar',notes:'Label system + color coding for workstreams. How active/inactive states read.',tags:['sidebar','color-coding','states'],url:'',img:''},
+// ── INTEGRATIONS DATA ──
+const DEFAULT_INTEGRATIONS_DATA = [
+  {id:'figma',name:'Figma',desc:'Design context, component gen, 2 file keys.',type:'MCP',category:'Design',status:'b-active',statusL:'Connected',tags:['MCP','Design']},
+  {id:'notion',name:'Notion',desc:'Prompt Vault, competitive intel, persistence.',type:'MCP',category:'Productivity',status:'b-active',statusL:'Connected',tags:['MCP','Productivity']},
+  {id:'slack',name:'Slack',desc:'Drafting + sending. CSI outreach.',type:'MCP',category:'Comms',status:'b-active',statusL:'Connected',tags:['MCP','Comms']},
+  {id:'gmail',name:'Gmail',desc:'Search, draft, thread reading.',type:'MCP',category:'Google',status:'b-active',statusL:'Connected',tags:['MCP','Google']},
+  {id:'google-calendar',name:'Google Calendar',desc:'Event access. Future: TimeFlow integration.',type:'MCP',category:'Google',status:'b-active',statusL:'Connected',tags:['MCP','Google']},
+  {id:'google-drive',name:'Google Drive',desc:'File access. Gevity Excel proforma uploads.',type:'MCP',category:'Google',status:'b-active',statusL:'Connected',tags:['MCP','Google']},
+  {id:'apify',name:'Apify',desc:'Social scraping — Instagram + TikTok.',type:'MCP',category:'Data',status:'b-active',statusL:'Connected',tags:['Data','Social']},
+  {id:'canva',name:'Canva',desc:'Designs, presentations, social content.',type:'MCP',category:'Design',status:'b-active',statusL:'Connected',tags:['MCP','Design']},
+  {id:'gamma',name:'Gamma',desc:'Presentations + docs.',type:'MCP',category:'Presentations',status:'b-active',statusL:'Connected',tags:['MCP','Presentations']},
+  {id:'netlify',name:'Netlify',desc:'Deploy and manage sites.',type:'MCP',category:'Deploy',status:'b-active',statusL:'Connected',tags:['MCP','Deploy']},
+  {id:'miro',name:'Miro',desc:'Whiteboarding and strategy mapping.',type:'MCP',category:'Collab',status:'b-active',statusL:'Connected',tags:['MCP','Collab']},
+  {id:'day-ai',name:'Day AI',desc:'CRM and contact intelligence.',type:'MCP',category:'CRM',status:'b-active',statusL:'Connected',tags:['MCP','CRM']},
+  {id:'filesystem',name:'Filesystem',desc:'Read-only. /mnt/skills/ and /mnt/user-data/uploads/.',type:'Local',category:'System',status:'b-active',statusL:'Connected',tags:['Local','Read-only']},
+  {id:'html-to-design',name:'html.to.design',desc:'Import HTML into Figma canvas.',type:'MCP',category:'Figma Bridge',status:'b-active',statusL:'Connected',tags:['MCP','Figma Bridge']},
 ];
+let INTEGRATIONS_DATA = [...DEFAULT_INTEGRATIONS_DATA];
 
 // ── CURRENT FILTERS ──
 let activeSkillFilter = 'all';
@@ -1100,6 +1120,8 @@ function renderSkills(){
       <div class="ic-d">${s.tl}</div>
       <div class="ic-meta">${s.tags.slice(0,3).map(t=>`<span class="ic-t">${t}</span>`).join('')}</div>
     </div>`).join('');
+  const skCt = document.getElementById('skills-ct');
+  if(skCt) skCt.textContent = SKILLS.length;
 }
 
 function fSkill(btn,cat){ document.querySelectorAll('#pg-skills .fb').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); activeSkillFilter=cat; renderSkills(); }
@@ -1218,6 +1240,48 @@ function renderStyles(){
         ${s.swatches.map((c,i)=>`<span style="display:inline-block;width:16px;height:16px;border-radius:2px;background:${c};margin-right:3px;border:1px solid var(--bd-m)" title="${c}"></span>`).join('')}
       </div>
     </div>`).join('');
+}
+
+// ── RENDER INTEGRATIONS ──
+function renderIntegrations(){
+  const grid = document.getElementById('integrations-grid');
+  if(!grid) return;
+  grid.innerHTML = INTEGRATIONS_DATA.map(i => `
+    <div class="ic${i.source==='auto-detected'?' click':''}">
+      <div class="ic-top">
+        <div class="ic-nm">${i.name}</div>
+        <span class="bdg ${i.status}">${i.statusL}</span>
+      </div>
+      <div class="ic-d">${i.desc}</div>
+      <div class="ic-meta">
+        <span class="ic-t">${i.type} · ${i.category}</span>
+        ${i.source==='auto-detected'?'<span class="ic-t" style="color:var(--pos);border-color:var(--pos)">New ✦</span>':''}
+      </div>
+    </div>`).join('');
+  const ct = document.getElementById('integ-ct');
+  if(ct) ct.textContent = INTEGRATIONS_DATA.length;
+  const newCount = INTEGRATIONS_DATA.filter(i=>i.source==='auto-detected').length;
+  const badge = document.getElementById('integ-new-badge');
+  if(badge){ badge.style.display = newCount?'':'none'; badge.textContent = `+${newCount} new`; }
+}
+
+// ── SYNC BADGE ──
+function updateSyncBadge(meta){
+  const el = document.getElementById('sync-time-label');
+  const badge = document.getElementById('sync-badge');
+  if(!el||!meta) return;
+  try {
+    const d = new Date(meta.synced_at);
+    const today = new Date();
+    const isToday = d.toDateString()===today.toDateString();
+    const timeStr = d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    const label = isToday ? `Synced today ${timeStr}` : `Synced ${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`;
+    el.textContent = `⟳ ${label}`;
+    if(badge) badge.style.display='block';
+    if(meta.new_skills_added||meta.new_integrations_added){
+      el.title = `${meta.new_skills_added||0} new skills · ${meta.new_integrations_added||0} new integrations added`;
+    }
+  } catch(e){}
 }
 
 // ── RENDER INSPIRATION ──
@@ -1428,6 +1492,7 @@ function nav(id, btn){
   else if(id==='apps') renderApps();
   else if(id==='artifacts') renderArtifacts();
   else if(id==='styles') renderStyles();
+  else if(id==='integrations') renderIntegrations();
   else if(id==='inspiration') renderInspiration();
 }
 
@@ -1438,7 +1503,7 @@ function navLib(id, btn){
 }
 
 // ── AI GUIDE ──
-const SYS = `You are a direct Claude product guide for Hannah, a PM experienced with Claude. She has 17 custom skills, 14 MCP integrations, apps on Vercel/Netlify. Products: Claude.ai (chat, artifacts, MCPs, skills), Claude Code (CLI, git, deploy, real apps), Cowork (global instructions, scheduled tasks, projects), Claude Design (visual exploration, beta). Be concise, specific, opinionated. 2-4 sentences. Say "use X because Y" not "it depends."`;
+const SYS = `You are a direct Claude product guide for Hannah, a PM experienced with Claude. She has ${SKILLS.length} custom skills, ${INTEGRATIONS_DATA.length} MCP integrations, apps on Vercel/Netlify. Products: Claude.ai (chat, artifacts, MCPs, skills), Claude Code (CLI, git, deploy, real apps), Cowork (global instructions, scheduled tasks, projects), Claude Design (visual exploration, beta). Library auto-syncs every morning via GitHub Actions. Be concise, specific, opinionated. 2-4 sentences. Say "use X because Y" not "it depends."`;
 let hist = [];
 async function sendMsg(){
   const inp = document.getElementById('aiInp');
@@ -1457,7 +1522,7 @@ async function sendMsg(){
 function sendQ(q){ document.getElementById('aiInp').value=q; sendMsg(); }
 
 // ── SUGGESTIONS AI ──
-const SUG_SYS = `You are a skill library advisor for Hannah. Her 17 skills: modern-chill, gevity-theme, design-prompt-master, design-elevate, ui-ux-pro-max, layout-explorer, design-styles, frontend-design, audit-code-app-quality, audit-component-or-screen, audit-quick-gut-check, audit-content-data-structure, dashboard-intelligence, search-console-dashboard, add-to-prompt-vault, prompt-master, url, design-to-artifact. Identify overlaps, gaps, consolidation opportunities. 2-4 sentences max. Be direct.`;
+const SUG_SYS = `You are a skill library advisor for Hannah. Her ${SKILLS.length} skills: ${SKILLS.map(s=>s.name).join(', ')}. Identify overlaps, gaps, consolidation opportunities. 2-4 sentences max. Be direct.`;
 let sugHist = [];
 async function sendSugMsg(){
   const inp = document.getElementById('sugInp');

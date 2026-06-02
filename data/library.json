@@ -1,0 +1,400 @@
+{
+  "version": "1.1",
+  "last_updated": "2026-06-02T00:00:00Z",
+  "skills": [
+    {
+      "id": "modern-chill",
+      "name": "modern-chill",
+      "cat": "design",
+      "tl": "Your go-to dark editorial design system.",
+      "bdg": "b-core",
+      "bdgL": "Core",
+      "file": "/mnt/skills/user/modern-chill/SKILL.md",
+      "desc": "A complete design system from the Gevity Social Intelligence Dashboard. Dark-first, warm neutrals, Cormorant Garamond + DM Sans. Full CSS vars for light and dark mode. This hub is built in it.",
+      "inv": "Say \"use modern chill\" · \"match the social dashboard vibe\" · \"build this in modern chill\" — auto-triggers.",
+      "uc": [
+        {"t": "Building any internal Gevity tool", "tx": "Use for internal dashboards and analytics tools that aren't client-facing — the premium-dark aesthetic without the full brand treatment."},
+        {"t": "Data-heavy dashboards where warm beats cold", "tx": "Most dashboard templates default to cold gray-blue. Modern Chill keeps it warm and distinctive — aged brass accent, near-black warm background."}
+      ],
+      "vs": [
+        {"n": "gevity-theme", "p": ["Gevity = client/member-facing brand", "Earth tones, lighter palette", "Use when the output IS Gevity publicly"]},
+        {"n": "design-elevate", "p": ["design-elevate = polish existing code", "Not a design system — fixes your code", "Use AFTER building, not to style"]}
+      ],
+      "tags": ["Cormorant + DM Sans", "Dark + Light", "Brass accent", "Editorial"],
+      "source": "custom"
+    },
+    {
+      "id": "gevity-theme",
+      "name": "gevity-theme",
+      "cat": "design",
+      "tl": "Gevity's brand — earth tones, premium wellness.",
+      "bdg": "b-core",
+      "bdgL": "Core",
+      "file": "/mnt/skills/user/gevity-theme/SKILL.md",
+      "desc": "Gevity full brand system. Earth tones — olive, terracotta, sand, warm cream. Premium wellness editorial. Use for anything Gevity-facing: member experiences, strategy docs, competitive analysis pages.",
+      "inv": "Auto-triggers on anything Gevity-branded · Or say \"use Gevity theme\"",
+      "uc": [
+        {"t": "Gevity member-facing page or dashboard", "tx": "Any page a member or potential member would see — pricing, experience overview, membership dashboard. Full brand treatment."},
+        {"t": "Gevity strategy docs for stakeholders", "tx": "Competitive intel microsite, pause policy doc, pricing analysis — anything that represents Gevity formally."}
+      ],
+      "vs": [
+        {"n": "modern-chill", "p": ["Modern Chill = internal tools, dark aesthetic", "Not branded — could be any premium product", "Use when Gevity brand doesn't need to show"]},
+        {"n": "frontend-design", "p": ["frontend-design = generic high-quality frontend", "No brand system", "Use when no named brand is needed"]}
+      ],
+      "tags": ["Earth tones", "Gevity brand", "Member-facing"],
+      "source": "custom"
+    },
+    {
+      "id": "design-prompt-master",
+      "name": "design-prompt-master",
+      "cat": "design",
+      "tl": "Forces a quality brief before any UI is generated.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/design-prompt-master/SKILL.md",
+      "desc": "Quality gate before any UI build. Forces a structured brief: audience, JTBD, visual POV, exclusions. Blocks generic AI design patterns. NOT a style system — a process enforcer.",
+      "inv": "ONLY fires on explicit invoke: /design-prompt-master or /design-master — does NOT auto-trigger.",
+      "uc": [
+        {"t": "Before building something high-stakes", "tx": "Before a key Gevity member page or CSI pitch deck — lock the brief before code is written."},
+        {"t": "Output keeps looking generic", "tx": "If builds look like AI made them — run /design-prompt-master on the next one."}
+      ],
+      "vs": [
+        {"n": "design-elevate", "p": ["design-elevate = after building", "This = before building (sets the brief)", "Use both in sequence"]},
+        {"n": "ui-ux-pro-max", "p": ["ui-ux-pro-max = reference library", "This = process gate (right questions first)", "Run this first, then ui-ux-pro-max"]}
+      ],
+      "tags": ["Explicit invoke only", "Pre-build", "Quality gate", "/design-prompt-master"],
+      "source": "custom"
+    },
+    {
+      "id": "design-elevate",
+      "name": "design-elevate",
+      "cat": "design",
+      "tl": "Top 1% polish pass — use after building.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/design-elevate/SKILL.md",
+      "desc": "Takes existing UI — code, artifact, screenshot — and rebuilds to top 1% quality. 7-point diagnostic: hierarchy, spacing, typography, color, layout, interaction, detail polish. Reference bar: Linear, Stripe, Arc.",
+      "inv": "Auto-triggers on \"make this look better\", \"elevate this\", \"polish this\", \"this looks generic\", or sharing code with dissatisfaction.",
+      "uc": [
+        {"t": "Dashboard looks fine but not great", "tx": "Run design-elevate — it diagnoses every weak point. Usually the type scale, spacing rhythm, or flat color."},
+        {"t": "After building, before sharing", "tx": "Build first with the right skill, then run design-elevate as a polish pass."}
+      ],
+      "vs": [
+        {"n": "design-prompt-master", "p": ["design-prompt-master = BEFORE building", "design-elevate = AFTER building", "Use design-prompt-master first, elevate last"]},
+        {"n": "ui-ux-pro-max", "p": ["ui-ux-pro-max = reference for new builds", "design-elevate = rebuilds existing code", "Different inputs: fresh vs existing"]}
+      ],
+      "tags": ["Post-build", "Polish", "Hierarchy audit", "Top 1%"],
+      "source": "custom"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "ui-ux-pro-max",
+      "cat": "design",
+      "tl": "Big reference library — 67 styles, 161 palettes, 16 stacks.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/ui-ux-pro-max/SKILL.md",
+      "desc": "Comprehensive design intelligence. 67 design styles, 161 color palettes, 57 font pairings, 25 chart types, 99 UX guidelines across 16 stacks (React, Vue, SwiftUI, Flutter, Tailwind, shadcn/ui, and more).",
+      "inv": "Auto-triggers when building any new UI, page, or component. Also on style/color/font questions and stack-specific UX questions.",
+      "uc": [
+        {"t": "Building a new page with no defined style", "tx": "When you don't want a named brand system — this is the reference consulted to select the right aesthetic."},
+        {"t": "Stack-specific UX questions", "tx": "\"How do I do accessible modals in React?\" — 16 frameworks covered."}
+      ],
+      "vs": [
+        {"n": "design-elevate", "p": ["design-elevate = fixes existing code", "ui-ux-pro-max = reference for new builds", "Different starting points"]},
+        {"n": "modern-chill", "p": ["modern-chill = one specific named system", "ui-ux-pro-max = broad library 67 options", "Use modern-chill when style is known; this when choosing"]}
+      ],
+      "tags": ["67 styles", "161 palettes", "16 stacks", "New build reference"],
+      "source": "custom"
+    },
+    {
+      "id": "layout-explorer",
+      "name": "layout-explorer",
+      "cat": "design",
+      "tl": "3–5 layout options before you build.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/layout-explorer/SKILL.md",
+      "desc": "Generates 3–5 alternative layout concepts for how content could be arranged. DATA ARRANGEMENT and CONTENT STRUCTURE — not visual styling. Answers \"what goes where\" not \"what color.\"",
+      "inv": "Explicitly invoke: \"show me layout options\" · \"layout alternatives\" · \"explore layouts\"",
+      "uc": [
+        {"t": "Not sure if dashboard should be tabs, columns, or sidebar", "tx": "Before building a new Gevity tool — run layout-explorer to see structural options first."},
+        {"t": "Have content but don't know how to organize it", "tx": "\"I have 6 metrics, a trend chart, 3 competitor cards — how should they be arranged?\""}
+      ],
+      "vs": [
+        {"n": "design-elevate", "p": ["design-elevate = polish on existing code", "layout-explorer = structural options before building", "Layout-explorer comes first, elevate last"]},
+        {"n": "audit-content-data-structure", "p": ["audit = evaluates what you have", "layout-explorer = proposes alternatives for new work"]}
+      ],
+      "tags": ["Pre-build", "Structure", "Content architecture", "Explicit invoke"],
+      "source": "custom"
+    },
+    {
+      "id": "audit-code-app-quality",
+      "name": "audit-code-app-quality",
+      "cat": "audit",
+      "tl": "Full app audit — whole codebase, all platforms.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/audit-code-app-quality/SKILL.md",
+      "desc": "Full-depth audit of a React app or live web product. Experience quality, accessibility, polish, and future product vision across mobile, desktop, and web by default. Principal-level feedback plus a vision pass.",
+      "inv": "Triggers on: \"audit this app\" · \"review my code\" · \"make this top 1%\" — for whole-app reviews.",
+      "uc": [
+        {"t": "Auditing TimeFlow after a major build", "tx": "After adding a new tab to TimeFlow — run full audit to catch regressions across all views."},
+        {"t": "Gevity dashboard before stakeholder sharing", "tx": "Make sure nothing looks unfinished before showing to Gevity leadership."}
+      ],
+      "vs": [
+        {"n": "audit-component-or-screen", "p": ["component = single component or screen", "This = entire app or large codebase"]},
+        {"n": "audit-quick-gut-check", "p": ["gut-check = top 3 issues, fast", "app-quality = exhaustive, all platforms", "Gut-check first; app-quality for depth"]}
+      ],
+      "tags": ["Full app", "All platforms", "Principal-level"],
+      "source": "custom"
+    },
+    {
+      "id": "audit-component-or-screen",
+      "name": "audit-component-or-screen",
+      "cat": "audit",
+      "tl": "Focused review of one component or one screen.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/audit-component-or-screen/SKILL.md",
+      "desc": "Deep audit of a single component (button, modal, card, dropdown) or single screen/flow. All platforms by default unless specified. For scoped, contained code — not a full app.",
+      "inv": "Triggers on: \"review this component\" · \"audit this screen\" · \"what's weak about this modal\"",
+      "uc": [
+        {"t": "One section of a dashboard feels weak", "tx": "Scope the audit to just that element for precise, actionable feedback."},
+        {"t": "Specific skill card in Hannah Hub needs work", "tx": "Use component-or-screen on just that card rather than a full app audit."}
+      ],
+      "vs": [
+        {"n": "audit-code-app-quality", "p": ["app-quality = whole app", "component = one bounded UI piece", "When in doubt: is it one component or the whole app?"]},
+        {"n": "audit-quick-gut-check", "p": ["gut-check = 3 issues, 60 seconds", "component = thorough, all states", "Use gut-check to triage, component to fix"]}
+      ],
+      "tags": ["Single component", "Single screen", "Scoped"],
+      "source": "custom"
+    },
+    {
+      "id": "audit-quick-gut-check",
+      "name": "audit-quick-gut-check",
+      "cat": "audit",
+      "tl": "Fast, ruthless, top 3 issues only.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/audit-quick-gut-check/SKILL.md",
+      "desc": "Fast sanity check — highest-leverage critiques in 60 seconds. Speed and prioritization over depth. For early drafts or triage before deciding what deeper audit to run.",
+      "inv": "Triggers on: \"quick gut check\" · \"fast read on this\" · \"what's wrong with this\" · \"top 3 things\" · \"sanity check this\"",
+      "uc": [
+        {"t": "Built something quickly, want a fast read", "tx": "After a first-pass artifact — catch the most obvious problems before going deeper."},
+        {"t": "Not sure what kind of audit to run", "tx": "Run gut-check first to learn the scope, then decide if you need app-quality or component."}
+      ],
+      "vs": [
+        {"n": "audit-code-app-quality", "p": ["app-quality = exhaustive, all platforms", "gut-check = 3 issues, fast, directional"]},
+        {"n": "audit-component-or-screen", "p": ["component = thorough on one piece", "gut-check = fast across whatever you share"]}
+      ],
+      "tags": ["Fast", "Top 3", "Triage", "Early draft"],
+      "source": "custom"
+    },
+    {
+      "id": "audit-content-data-structure",
+      "name": "audit-content-data-structure",
+      "cat": "audit",
+      "tl": "Audits what data to show and how — before touching code.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/audit-content-data-structure/SKILL.md",
+      "desc": "Reviews content, data, structure, and layout decisions — not code quality. Is the right information shown in the right format in the right order? Use BEFORE code audits when underlying data might be wrong.",
+      "inv": "Triggers on: \"what data is missing\" · \"what's the best way to display this\" · \"should this be a chart or table\"",
+      "uc": [
+        {"t": "Gevity dashboard — not sure if you have the right metrics", "tx": "Before improving visual design, make sure the right KPIs are shown. Fixing wrong data nicely is wasted effort."},
+        {"t": "Building a new report, unsure what to include", "tx": "Audit what content belongs, what's missing, and the best structure for your audience."}
+      ],
+      "vs": [
+        {"n": "audit-code-app-quality", "p": ["app-quality = is the code good?", "content = is the right info shown?", "Run content audit first"]},
+        {"n": "dashboard-intelligence", "p": ["dashboard = KPIs, chart types, filter logic", "content = broader docs and pages too"]}
+      ],
+      "tags": ["Pre-code", "Content strategy", "Data structure"],
+      "source": "custom"
+    },
+    {
+      "id": "dashboard-intelligence",
+      "name": "dashboard-intelligence",
+      "cat": "intelligence",
+      "tl": "Dashboard-specific — KPIs, charts, missing analytics.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/dashboard-intelligence/SKILL.md",
+      "desc": "Dashboard-specific audit and build intelligence. KPI selection, chart type selection, missing analytical capabilities, filter logic, and BI interface design. Chain with design-elevate for full analytics + polish.",
+      "inv": "Auto-triggers when working on dashboards, analytics views, KPI pages, or any BI interface.",
+      "uc": [
+        {"t": "Gevity social analytics — what's missing?", "tx": "\"What data should this dashboard have that it doesn't?\" Will suggest missing KPIs, better chart types, and filters."},
+        {"t": "Validating a new metrics section", "tx": "When adding a section to the Gevity financial dashboard — validates chart type, metric selection, time granularity."}
+      ],
+      "vs": [
+        {"n": "audit-content-data-structure", "p": ["content = broader docs and pages", "dashboard = specifically analytics/BI", "For dashboards use this; for reports use content-data-structure"]},
+        {"n": "design-elevate", "p": ["design-elevate = visual polish", "dashboard = data and analytics layer", "Use this first, then design-elevate"]}
+      ],
+      "tags": ["Dashboards", "KPI selection", "Chart types", "Analytics"],
+      "source": "custom"
+    },
+    {
+      "id": "search-console-dashboard",
+      "name": "search-console-dashboard",
+      "cat": "intelligence",
+      "tl": "Turns GSC exports into React analytics dashboards.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/search-console-dashboard/SKILL.md",
+      "desc": "Analyzes Google Search Console data exports (CSV, JSON) and builds a high-quality interactive React dashboard. Identifies top SEO insights alongside the visual build.",
+      "inv": "Auto-triggers on GSC export uploads · \"Search Console data\" · \"visualize search performance data\"",
+      "uc": [
+        {"t": "Downloaded GSC data for Gevity, want to see it visually", "tx": "Upload the CSV and say \"build a dashboard from this.\""}
+      ],
+      "vs": [
+        {"n": "dashboard-intelligence", "p": ["dashboard = any analytics dashboard", "search-console = specifically GSC/SEO data", "For GSC data use this; for general analytics use dashboard-intelligence"]}
+      ],
+      "tags": ["GSC", "SEO", "React dashboard"],
+      "source": "custom"
+    },
+    {
+      "id": "add-to-prompt-vault",
+      "name": "add-to-prompt-vault",
+      "cat": "workflow",
+      "tl": "Save any prompt to Notion from any conversation.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/add-to-prompt-vault/SKILL.md",
+      "desc": "Saves prompts directly to your Notion Prompt Vault (DB: 612666fd...) from any conversation. Cross-session. No copy-paste or manual entry.",
+      "inv": "Triggers on: \"add this to the prompt vault\" · \"save this prompt\" · \"put this in the vault\"",
+      "uc": [
+        {"t": "Just wrote a great system prompt for an AI artifact", "tx": "Say \"add this to the prompt vault\" — saved to Notion immediately."}
+      ],
+      "vs": [
+        {"n": "prompt-master", "p": ["prompt-master = WRITES optimized prompts", "vault = SAVES prompts you've written", "Use prompt-master to create, vault to store"]}
+      ],
+      "tags": ["Notion", "Persistent", "Cross-session"],
+      "source": "custom"
+    },
+    {
+      "id": "prompt-master",
+      "name": "prompt-master",
+      "cat": "workflow",
+      "tl": "Generates optimized prompts for any AI tool.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/prompt-master/SKILL.md",
+      "desc": "Writes optimized prompts for any AI tool — LLMs, Cursor, Midjourney, image/video AI. Only activates when you explicitly ask to write, fix, or improve a prompt.",
+      "inv": "ONLY fires when explicitly asked: \"write a prompt for...\" · \"improve this prompt\"",
+      "uc": [
+        {"t": "Writing a system prompt for a Claude AI artifact", "tx": "When building an artifact with an embedded API call — use prompt-master for the system prompt."}
+      ],
+      "vs": [
+        {"n": "add-to-prompt-vault", "p": ["vault = stores prompts you've made", "prompt-master = writes new optimized prompts"]}
+      ],
+      "tags": ["Prompt engineering", "AI tools", "Explicit only"],
+      "source": "custom"
+    },
+    {
+      "id": "url",
+      "name": "url",
+      "cat": "workflow",
+      "tl": "Fetches any URL before responding — fires automatically.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/url/SKILL.md",
+      "desc": "Fetches any URL before composing a response. Handles Netlify apps, Vercel deploys, GitHub pages, Notion links, Figma files, articles — any http/https URL.",
+      "inv": "ALWAYS auto-triggers whenever a URL appears in your message — no invocation needed.",
+      "uc": [
+        {"t": "Sharing a Netlify URL for review", "tx": "\"Here's the Gevity analytics dashboard: [URL] — what should I improve?\" Fetches it first, feedback is on actual content."}
+      ],
+      "vs": [],
+      "tags": ["Auto-trigger", "URL fetch", "Always on"],
+      "source": "custom"
+    },
+    {
+      "id": "design-to-artifact",
+      "name": "design-to-artifact",
+      "cat": "workflow",
+      "tl": "Converts Claude Design exports to pixel-perfect interactive artifacts.",
+      "bdg": "b-active",
+      "bdgL": "Active",
+      "file": "/mnt/skills/user/design-to-artifact/SKILL.md",
+      "desc": "Converts Claude Design exports into interactive, pixel-perfect HTML artifacts. First target was gevity-dashboard.html.",
+      "inv": "Invoke when converting a Claude Design export: \"convert this design export\" · \"turn this into an artifact\"",
+      "uc": [
+        {"t": "Claude Design exported a layout — now make it interactive", "tx": "After exploring a layout in Claude Design — use this skill to convert the export into a working HTML artifact."}
+      ],
+      "vs": [
+        {"n": "gevity-theme", "p": ["gevity-theme = applies brand styling from scratch", "design-to-artifact = converts existing Design export"]}
+      ],
+      "tags": ["Claude Design", "Conversion", "Artifact"],
+      "source": "custom"
+    }
+  ],
+  "integrations": [
+    {"id": "figma", "name": "Figma", "desc": "Design context, component gen, 2 file keys.", "type": "MCP", "category": "Design", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Design"]},
+    {"id": "notion", "name": "Notion", "desc": "Prompt Vault, competitive intel, persistence.", "type": "MCP", "category": "Productivity", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Productivity"]},
+    {"id": "slack", "name": "Slack", "desc": "Drafting + sending. CSI outreach.", "type": "MCP", "category": "Comms", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Comms"]},
+    {"id": "gmail", "name": "Gmail", "desc": "Search, draft, thread reading.", "type": "MCP", "category": "Google", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Google"]},
+    {"id": "google-calendar", "name": "Google Calendar", "desc": "Event access. Future: TimeFlow integration.", "type": "MCP", "category": "Google", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Google"]},
+    {"id": "google-drive", "name": "Google Drive", "desc": "File access. Gevity Excel proforma uploads.", "type": "MCP", "category": "Google", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Google"]},
+    {"id": "apify", "name": "Apify", "desc": "Social scraping — Instagram + TikTok.", "type": "MCP", "category": "Data", "status": "b-active", "statusL": "Connected", "tags": ["Data", "Social"]},
+    {"id": "canva", "name": "Canva", "desc": "Designs, presentations, social content.", "type": "MCP", "category": "Design", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Design"]},
+    {"id": "gamma", "name": "Gamma", "desc": "Presentations + docs.", "type": "MCP", "category": "Presentations", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Presentations"]},
+    {"id": "netlify", "name": "Netlify", "desc": "Deploy and manage sites.", "type": "MCP", "category": "Deploy", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Deploy"]},
+    {"id": "miro", "name": "Miro", "desc": "Whiteboarding and strategy mapping.", "type": "MCP", "category": "Collab", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Collab"]},
+    {"id": "day-ai", "name": "Day AI", "desc": "CRM and contact intelligence.", "type": "MCP", "category": "CRM", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "CRM"]},
+    {"id": "filesystem", "name": "Filesystem", "desc": "Read-only. /mnt/skills/ and /mnt/user-data/uploads/.", "type": "Local", "category": "System", "status": "b-active", "statusL": "Connected", "tags": ["Local", "Read-only"]},
+    {"id": "html-to-design", "name": "html.to.design", "desc": "Import HTML into Figma canvas.", "type": "MCP", "category": "Figma Bridge", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Figma Bridge"]},
+    {"id": "hubspot", "name": "HubSpot", "desc": "CRM, contacts, campaigns, pipeline management.", "type": "MCP", "category": "CRM", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "CRM"], "source": "auto-detected", "detected_at": "2026-06-02T00:00:00Z"},
+    {"id": "supabase", "name": "Supabase", "desc": "Database, auth, edge functions, realtime — powers this hub.", "type": "MCP", "category": "Database", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Database"], "source": "auto-detected", "detected_at": "2026-06-02T00:00:00Z"},
+    {"id": "vercel", "name": "Vercel", "desc": "Deploy, hosting, edge functions, project management.", "type": "MCP", "category": "Deploy", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Deploy"], "source": "auto-detected", "detected_at": "2026-06-02T00:00:00Z"},
+    {"id": "github", "name": "GitHub", "desc": "Repos, PRs, issues, Actions, code — full dev workflow.", "type": "MCP", "category": "Dev", "status": "b-active", "statusL": "Connected", "tags": ["MCP", "Dev"], "source": "auto-detected", "detected_at": "2026-06-02T00:00:00Z"}
+  ],
+  "styles": [
+    {
+      "id": "modern-chill",
+      "name": "Modern Chill",
+      "desc": "Dark-first, editorial, warm-neutral. Cormorant + DM Sans. This hub is built in it.",
+      "invoke": "\"use modern chill\" or \"match the social dashboard vibe\"",
+      "swatches": ["#1A1612", "#231E18", "#C9A961", "#E9E9DC", "#B7A88B"],
+      "tags": ["Cormorant + DM Sans", "Dark + Light", "Brass accent"]
+    },
+    {
+      "id": "gevity-brand",
+      "name": "Gevity Brand",
+      "desc": "Earth tones, premium wellness editorial. Olive, terracotta, sand. Invoke via gevity-theme skill.",
+      "invoke": "\"use Gevity theme\" or auto-triggers on Gevity builds",
+      "swatches": ["#2A2118", "#4A3A1E", "#6B7F5A", "#8B5A4F", "#C9A961"],
+      "tags": ["Earth Tones", "Gevity brand", "Member-facing"]
+    },
+    {
+      "id": "timeflow",
+      "name": "TimeFlow / Daily OS",
+      "desc": "Cormorant + DM Sans, earth tones. Workstream colors: Ahold=amber, Gevity=olive, CSI=terracotta, Personal=slate.",
+      "invoke": "Auto for TimeFlow/Daily OS context",
+      "swatches": ["#1A1612", "#C9A961", "#6B7F5A", "#8B5A4F", "#5A6B7F"],
+      "tags": ["Workstream Colors", "Planning", "TimeFlow"]
+    },
+    {
+      "id": "styles-gallery",
+      "name": "Saved Styles Gallery",
+      "desc": "Numbered styles via design-styles skill. Add by sharing a reference and saying \"save this look.\"",
+      "invoke": "\"use style 1\" · \"save this look\"",
+      "swatches": ["#1A1612", "#3A3A3A", "#5A5A7F", "#7F5A5A", "#7F7A5A"],
+      "tags": ["design-styles skill", "Numbered", "Expandable"]
+    }
+  ],
+  "claude_code_builtin_skills": [
+    {"name": "session-start-hook", "desc": "Creating and developing startup hooks for Claude Code on the web."},
+    {"name": "deep-research", "desc": "Deep research harness — fan-out web searches, fetch sources, adversarially verify claims, synthesize a cited report."},
+    {"name": "update-config", "desc": "Configure Claude Code harness via settings.json — automated behaviors, permissions, env vars, hooks."},
+    {"name": "keybindings-help", "desc": "Customize keyboard shortcuts, rebind keys, add chord bindings."},
+    {"name": "verify", "desc": "Verify that a code change actually works by running the app and observing behavior."},
+    {"name": "code-review", "desc": "Review the current diff for correctness bugs and reuse/simplification/efficiency cleanups."},
+    {"name": "simplify", "desc": "Review changed code for reuse, simplification, efficiency, and altitude cleanups."},
+    {"name": "fewer-permission-prompts", "desc": "Scan transcripts for common read-only calls and add prioritized allowlist to reduce prompts."},
+    {"name": "loop", "desc": "Run a prompt or slash command on a recurring interval."},
+    {"name": "claude-api", "desc": "Build, debug, and optimize Claude API / Anthropic SDK apps."},
+    {"name": "run", "desc": "Launch and drive the project app to see a change working."},
+    {"name": "init", "desc": "Initialize a new CLAUDE.md file with codebase documentation."},
+    {"name": "review", "desc": "Review a pull request."},
+    {"name": "security-review", "desc": "Complete a security review of the pending changes on the current branch."}
+  ]
+}
